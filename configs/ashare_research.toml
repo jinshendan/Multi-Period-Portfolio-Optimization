@@ -1,0 +1,44 @@
+# 真实 A 股（沪深300）实盘风格研究配置
+returns_csv = "data/ashare/hs300_returns.csv"
+tradable_mask_csv = "data/ashare/hs300_tradable_mask.csv"
+
+lookback = 120
+rebalance_every = 20
+horizon = 3
+random_seed = 42
+
+# 优化相关
+gamma = 12.0
+turnover_limit = 0.20
+weight_min = 0.00
+weight_max = 0.05
+anchor_penalty = 8.0
+
+# 目标函数中的交易惩罚（用于控制换手）
+trade_cost_bps = 6.0
+
+# 回测扣费使用实盘风格模型（买卖分开）
+use_realistic_cost = true
+commission_bps = 2.0
+slippage_bps = 3.0
+stamp_duty_bps = 10.0
+
+# 风险预测
+cov_ewma_lambda = 0.94
+forecast_shrink = 0.20
+ann_factor = 252
+use_momentum_alpha = true
+momentum_window = 20
+momentum_weight = 0.65
+
+# 研究评估
+oos_start_ratio = 0.75
+run_walk_forward = true
+wf_train_periods = 504
+wf_test_periods = 126
+wf_step_periods = 63
+wf_max_folds = 4
+
+run_sensitivity = true
+sweep_gammas = [8.0, 12.0, 16.0]
+sweep_turnover_limits = [0.15, 0.20, 0.25]

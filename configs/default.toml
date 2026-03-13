@@ -1,0 +1,43 @@
+n_assets = 30
+n_periods = 756
+n_factors = 4
+lookback = 120
+rebalance_every = 5
+horizon = 6
+random_seed = 42
+
+gamma = 12.0
+trade_cost_bps = 8.0
+turnover_limit = 0.30
+weight_min = 0.00
+weight_max = 0.15
+anchor_penalty = 6.0
+use_realistic_cost = false
+commission_bps = 2.0
+slippage_bps = 3.0
+stamp_duty_bps = 10.0
+
+cov_ewma_lambda = 0.94
+forecast_shrink = 0.15
+ann_factor = 252
+use_momentum_alpha = false
+momentum_window = 20
+momentum_weight = 0.5
+
+# 样本外评估起点（按全样本比例）
+oos_start_ratio = 0.70
+
+# Walk-forward 稳健性评估
+run_walk_forward = true
+wf_train_periods = 252
+wf_test_periods = 126
+wf_step_periods = 63
+wf_max_folds = 4
+
+# 参数敏感性扫描（多周期策略）
+run_sensitivity = true
+sweep_gammas = [8.0, 12.0, 16.0]
+sweep_turnover_limits = [0.20, 0.30, 0.40]
+
+# 可选：用真实收益数据替代模拟数据
+# returns_csv = "data/daily_returns.csv"
